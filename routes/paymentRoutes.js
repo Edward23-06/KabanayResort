@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const c = require('../controllers/paymentController');
+const { asyncH } = require('../utils/helpers');
+const { requirePermission } = require('../middleware/roleMiddleware');
+const perm = requirePermission('payments');
+router.get('/manage', perm, asyncH(c.list));
+router.get('/:id/proof', perm, asyncH(c.proof));
+router.post('/manual', perm, asyncH(c.manual));
+router.post('/:id/approve', perm, asyncH(c.approve));
+router.post('/:id/reject', perm, asyncH(c.reject));
+router.post('/:id/refund', perm, asyncH(c.refund));
+module.exports = router;

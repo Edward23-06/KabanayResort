@@ -1,0 +1,26 @@
+:root { --cl-primary: #1b8aa6; --cl-dark: #115311; --sidebar-w: 250px; }
+body { background: #f4f6f9; }
+.login-body { background: linear-gradient(135deg, #0e2a4a, #1b8aa6); }
+.brand { font-family: 'Yeseva One', Georgia, serif; color: #fff(--cl-primary); }
+.btn-primary { --bs-btn-bg: var(--cl-primary); --bs-btn-border-color: var(--cl-primary); --bs-btn-hover-bg: #157089; --bs-btn-hover-border-color: #157089; --bs-btn-active-bg: #157089; }
+.btn-outline-primary { --bs-btn-color: var(--cl-primary); --bs-btn-border-color: var(--cl-primary); --bs-btn-hover-bg: var(--cl-primary); --bs-btn-hover-border-color: var(--cl-primary); }
+#sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w); background: var(--cl-dark); color: #cfd8e3; overflow-y: auto; z-index: 1040; transition: transform .25s; }
+#sidebar .brand-wrap { padding: 1.1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+#sidebar a { display: flex; align-items: center; gap: .75rem; padding: .65rem 1.25rem; color: #cfd8e3; text-decoration: none; font-size: .95rem; }
+#sidebar a:hover, #sidebar a.active { background: rgba(255,255,255,.08); color: #fff; border-left: 3px solid var(--cl-primary); padding-left: calc(1.25rem - 3px); }
+#main { margin-left: var(--sidebar-w); min-height: 100vh; }
+#topbar { background: #fff; border-bottom: 1px solid #e3e7ec; position: sticky; top: 0; z-index: 1030; }
+#content { padding: 1.5rem; }
+.stat-card { border: 0; border-left: 4px solid var(--cl-primary); }
+.stat-card .num { font-size: 1.6rem; font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+.table td, .table th { vertical-align: middle; }
+.chart-box { position: relative; height: 280px; }
+.thumb-sm { width: 56px; height: 42px; object-fit: cover; border-radius: 4px; }
+.img-tile { position: relative; } .img-tile img { width: 100%; height: 110px; object-fit: cover; border-radius: 6px; }
+.toast-wrap { position: fixed; top: 70px; right: 16px; z-index: 2000; width: min(360px, 92vw); }
+.notif-list { max-height: 360px; overflow-y: auto; width: 340px; }
+.notif-item.unread { background: #eef7fa; }
+@media (max-width: 991.98px) { #sidebar { transform: translateX(-100%); } #sidebar.open { transform: none; } #main { margin-left: 0; } #content { padding: 1rem; } }
+@media print { #sidebar, #topbar, .no-print, .btn, .pagination { display: none !important; } #main { margin: 0; } body { background: #fff; } }
+/c@EE@HA2SrTLsmv 3117304854
