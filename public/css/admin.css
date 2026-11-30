@@ -23,4 +23,3 @@ body { background: #f4f6f9; }
 .notif-item.unread { background: #eef7fa; }
 @media (max-width: 991.98px) { #sidebar { transform: translateX(-100%); } #sidebar.open { transform: none; } #main { margin-left: 0; } #content { padding: 1rem; } }
 @media print { #sidebar, #topbar, .no-print, .btn, .pagination { display: none !important; } #main { margin: 0; } body { background: #fff; } }
-/c@EE@HA2SrTLsmv 3117304854
