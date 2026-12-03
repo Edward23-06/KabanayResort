@@ -1,0 +1,5 @@
+{
+  "cleanUrls": true,
+  "functions": { "api/index.js": { "includeFiles": "views/**", "maxDuration": 30 } },
+  "rewrites": [ { "source": "/(.*)", "destination": "/api/index" } ]
+}

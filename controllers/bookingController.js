@@ -10,8 +10,8 @@ const { publicPath, removeFile } = require('../middleware/uploadMiddleware');
 
 const check = (req) => { const e = validationResult(req); if (!e.isEmpty()) throw httpError(400, e.array()[0].msg); };
 const quoteOut = (q) => ({
-  room: { room_id: q.room.room_id, room_name: q.room.room_name, price_per_night: q.room.price_per_night },
-  nights: q.nights, guests: q.guests, services: q.services, package: q.package,
+  room: { room_id: q.room.room_id, room_name: q.room.room_name, price_per_night: q.room.price_per_night, total_units: q.room.quantity },
+  quantity: q.quantity, available_units: q.available_units, nights: q.nights, guests: q.guests, services: q.services, package: q.package,
   room_total: q.room_total, package_total: q.package_total, services_total: q.services_total, discount: q.discount, total_amount: q.total_amount
 });
 
@@ -75,7 +75,7 @@ exports.manageList = async (req, res) => {
   const order = `${SORTS[q.sort] || 'b.created_at'} ${q.dir === 'asc' ? 'ASC' : 'DESC'}`;
   const from = 'bookings b JOIN customers c ON c.customer_id=b.customer_id JOIN rooms r ON r.room_id=b.room_id';
   const [[{ total }]] = await pool.query(`SELECT COUNT(*) total FROM ${from} ${w}`, p);
-  const [rows] = await pool.query(`SELECT b.booking_id,b.booking_reference,b.check_in_date,b.check_out_date,b.number_of_guests,b.total_amount,b.booking_status,b.payment_status,b.created_at,c.full_name,c.email,r.room_name FROM ${from} ${w} ORDER BY ${order} LIMIT ? OFFSET ?`, [...p, limit, offset]);
+  const [rows] = await pool.query(`SELECT b.booking_id,b.booking_reference,b.check_in_date,b.check_out_date,b.quantity,b.number_of_guests,b.total_amount,b.booking_status,b.payment_status,b.created_at,c.full_name,c.email,r.room_name FROM ${from} ${w} ORDER BY ${order} LIMIT ? OFFSET ?`, [...p, limit, offset]);
   res.json({ success: true, data: rows, total, page, pages: Math.max(1, Math.ceil(total / limit)) });
 };
 
@@ -105,8 +105,9 @@ exports.setStatus = async (req, res) => {
   await withTransaction(async (conn) => {
     if (status === 'Confirmed') {
       await conn.query('SELECT room_id FROM rooms WHERE room_id=? FOR UPDATE', [b0.room_id]);
-      if (await svc.roomConflict(conn, b0.room_id, b0.check_in_date, b0.check_out_date, b0.booking_id))
-        throw httpError(409, 'Another active booking overlaps these dates.');
+      const [[room]] = await conn.query('SELECT room_id, quantity FROM rooms WHERE room_id=?', [b0.room_id]);
+      if (await svc.unitsAvailable(conn, room, b0.check_in_date, b0.check_out_date, b0.booking_id) < b0.quantity)
+        throw httpError(409, 'Not enough units left: other active bookings overlap these dates.');
     }
     await conn.query('UPDATE bookings SET booking_status=? WHERE booking_id=?', [status, b0.booking_id]);
     const types = { Confirmed: 'confirmed', Rejected: 'rejected', Cancelled: 'cancelled' };
@@ -122,16 +123,19 @@ exports.update = async (req, res) => {
   if (!b0) throw httpError(404, 'Booking not found.');
   if (['Rejected', 'Cancelled', 'Checked-out'].includes(b0.booking_status)) throw httpError(400, 'This booking can no longer be edited.');
   const ci = req.body.check_in_date || b0.check_in_date; const co = req.body.check_out_date || b0.check_out_date;
+  const quantity = parseInt(req.body.quantity ?? b0.quantity, 10);
   const adults = parseInt(req.body.number_of_adults ?? b0.number_of_adults, 10); const children = parseInt(req.body.number_of_children ?? b0.number_of_children, 10);
   await withTransaction(async (conn) => {
     await conn.query('SELECT room_id FROM rooms WHERE room_id=? FOR UPDATE', [b0.room_id]);
     if (!isDate(ci) || !isDate(co) || co <= ci) throw httpError(400, 'Invalid dates.');
-    const [[room]] = await conn.query('SELECT capacity FROM rooms WHERE room_id=?', [b0.room_id]);
-    if (!(adults >= 1) || !(children >= 0) || adults + children > room.capacity) throw httpError(400, `Guests must be between 1 and ${room.capacity}.`);
-    if (await svc.roomConflict(conn, b0.room_id, ci, co, b0.booking_id)) throw httpError(409, 'Room is not available for those dates.');
-    await conn.query('UPDATE bookings SET check_in_date=?, check_out_date=?, number_of_adults=?, number_of_children=?, number_of_guests=?, special_requests=?, staff_notes=? WHERE booking_id=?',
-      [ci, co, adults, children, adults + children, req.body.special_requests ?? b0.special_requests, req.body.staff_notes ?? b0.staff_notes, b0.booking_id]);
-    await svc.recomputeTotals(conn, b0.booking_id);
+    const [[room]] = await conn.query('SELECT room_id, capacity, quantity FROM rooms WHERE room_id=?', [b0.room_id]);
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > room.quantity) throw httpError(400, `Quantity must be between 1 and ${room.quantity}.`);
+    if (!(adults >= 1) || !(children >= 0) || adults + children > room.capacity * quantity) throw httpError(400, `Guests must be between 1 and ${room.capacity * quantity}.`);
+    const free = await svc.unitsAvailable(conn, room, ci, co, b0.booking_id);
+    if (free < quantity) throw httpError(409, free ? `Only ${free} unit(s) are available for those dates.` : 'Room is fully booked for those dates.');
+    await conn.query('UPDATE bookings SET quantity=?, check_in_date=?, check_out_date=?, number_of_adults=?, number_of_children=?, number_of_guests=?, special_requests=?, staff_notes=? WHERE booking_id=?',
+      [quantity, ci, co, adults, children, adults + children, req.body.special_requests ?? b0.special_requests, req.body.staff_notes ?? b0.staff_notes, b0.booking_id]);
+    await svc.recomputeTotals(conn, b0.booking_id, b0.quantity);
   });
   await logActivity(req, 'Update', 'Bookings', `Updated ${b0.booking_reference}`);
   res.json({ success: true, message: 'Booking updated.' });

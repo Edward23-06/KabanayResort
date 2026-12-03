@@ -2,22 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Rooms & Accommodation - Coraluxenay Resort</title>
+<title>Rooms & Accommodation - Kabanay Beach Resort</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Coraluxenay Resort - book your beach getaway online. No account needed.">
+<meta name="description" content="Kabanay Beach Resort - seaside cottages, coconut-palm shade and island sunsets. Book your beach getaway online, no account needed.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 <link href="/css/animate.min.css" rel="stylesheet">
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/style.css" rel="stylesheet">
+<meta name="theme-color" content="#06361f"><link rel="icon" type="image/svg+xml" href="/images/kabanay-logo.svg"><meta property="og:title" content="Kabanay Beach Resort"><meta property="og:description" content="Seaside cottages, coconut-palm shade and island sunsets. Book online, no account needed."><meta property="og:type" content="website">
 </head>
 <body data-page="rooms">
 <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"><div class="spinner-grow text-primary" style="width:3rem;height:3rem" role="status"><span class="visually-hidden">Loading...</span></div></div>
 <div class="container-fluid p-0"><div id="site-header"></div>
 <div class="page-header text-center text-white"><div class="container"><p class="fs-4 font-dancing-script text-primary mb-0">Our Rooms</p><h1 class="display-4 text-white">Rooms & Accommodation</h1></div></div></div>
-<div class="container-fluid py-6 "><div class="container"><form id="room-filter" class="row g-2 bg-light rounded p-3 mb-5"><div class="col-md-3"><label class="form-label small mb-0">Check-in</label><input type="date" class="form-control" name="check_in"></div><div class="col-md-3"><label class="form-label small mb-0">Check-out</label><input type="date" class="form-control" name="check_out"></div><div class="col-md-3"><label class="form-label small mb-0">Guests</label><input type="number" class="form-control" name="guests" min="1" placeholder="Any"></div><div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary w-100">Check Availability</button></div></form><div class="row g-4" id="room-list"></div></div></div>
+<div class="container-fluid py-6 "><div class="container"><form id="room-filter" class="row g-2 bg-light rounded p-3 mb-5"><div class="col-md-3"><label class="form-label small mb-0">Check-in</label><input type="date" class="form-control" name="check_in"></div><div class="col-md-3"><label class="form-label small mb-0">Check-out</label><input type="date" class="form-control" name="check_out"></div><div class="col-md-2"><label class="form-label small mb-0">Guests</label><input type="number" class="form-control" name="guests" min="1" placeholder="Any"></div><div class="col-md-2"><label class="form-label small mb-0">Quantity</label><input type="number" class="form-control" name="quantity" min="1" value="1"></div><div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">Check Availability</button></div></form><div class="row g-4" id="room-list"></div></div></div>
 
 <div id="site-footer"></div>
 <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>

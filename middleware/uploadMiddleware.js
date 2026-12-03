@@ -27,4 +27,6 @@ function removeFile(webPath) {
   const full = path.join(UPLOAD_ROOT, webPath.replace('/uploads/', ''));
   if (full.startsWith(UPLOAD_ROOT)) fs.unlink(full, () => {});
 }
+try { fs.mkdirSync(dest, { recursive: true }); } catch (e) { /* read-only filesystem */ }
+
 module.exports = { uploader, publicPath, removeFile, UPLOAD_ROOT };

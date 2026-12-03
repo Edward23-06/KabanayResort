@@ -1,6 +1,6 @@
--- Coraluxenay Resort schema (MySQL 8+)
-CREATE DATABASE IF NOT EXISTS Coraluxenay_resort CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE Coraluxenay_resort;
+-- Kabanay Beach Resort schema (MySQL 8+)
+CREATE DATABASE IF NOT EXISTS kabanay_resort CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE kabanay_resort;
 
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -52,6 +52,7 @@ CREATE TABLE rooms (
   room_type VARCHAR(60) NOT NULL,
   description TEXT,
   capacity INT NOT NULL DEFAULT 2,
+  quantity INT NOT NULL DEFAULT 1,  -- number of identical units of this room/cottage
   bed_configuration VARCHAR(100),
   price_per_night DECIMAL(10,2) NOT NULL,
   amenities TEXT,
@@ -77,6 +78,7 @@ CREATE TABLE bookings (
   booking_reference VARCHAR(20) NOT NULL UNIQUE,
   customer_id INT NOT NULL,
   room_id INT NOT NULL,
+  quantity INT NOT NULL DEFAULT 1,  -- number of units booked
   check_in_date DATE NOT NULL,
   check_out_date DATE NOT NULL,
   number_of_adults INT NOT NULL DEFAULT 1,
@@ -102,7 +104,7 @@ CREATE TABLE bookings (
   INDEX idx_bookings_customer (customer_id)
 ) ENGINE=InnoDB;
 
--- Per-year counter used to build COR-YYYY-NNNNNN references safely under concurrency
+-- Per-year counter used to build KAB-YYYY-NNNNNN references safely under concurrency
 CREATE TABLE booking_counters (
   year SMALLINT PRIMARY KEY,
   last_number INT NOT NULL DEFAULT 0

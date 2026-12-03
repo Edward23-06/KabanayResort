@@ -1,4 +1,4 @@
-// Coraluxenay admin/staff SPA core: API client, UI helpers, router, generic CRUD module.
+// Kabanay admin/staff SPA core: API client, UI helpers, router, generic CRUD module.
 window.CL = (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
@@ -170,7 +170,7 @@ window.CL = (function () {
     $$('#menu a').forEach((a) => a.classList.toggle('active', a.dataset.key === key));
     $('#sidebar').classList.remove('open');
     if (!item || !allowed(item)) { box.innerHTML = `<div class="alert alert-warning">You do not have access to this page.</div>`; return; }
-    $('#page-title').textContent = item.label; document.title = `${item.label} - Coraluxenay`;
+    $('#page-title').textContent = item.label; document.title = `${item.label} - Kabanay`;
     const fresh = box.cloneNode(false); box.replaceWith(fresh); // drop old listeners
     fresh.innerHTML = spin;
     try { await routes[key](fresh, parts.slice(1)); } catch (e) { fresh.innerHTML = errHtml(e); }

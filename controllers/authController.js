@@ -4,6 +4,8 @@ const { pool } = require('../config/database');
 const { logActivity } = require('../utils/activityLog');
 const { issueToken } = require('../middleware/csrf');
 
+const DUMMY_HASH = bcrypt.hashSync('kabanay-not-a-real-password', 12);
+
 exports.login = async (req, res, next) => {
   try {
     const errors = validationResult(req);
@@ -17,7 +19,8 @@ exports.login = async (req, res, next) => {
       [identifier, identifier.toLowerCase()]
     );
     const u = rows[0];
-    const ok = u && (await bcrypt.compare(password, u.password));
+    // Always run a bcrypt compare so response time does not reveal whether the account exists.
+    const ok = await bcrypt.compare(password, u ? u.password : DUMMY_HASH) && !!u;
     if (!ok) return res.status(401).json({ success: false, message: 'Invalid username/email or password.' });
     if (u.status !== 'active' || (u.role_name === 'Staff' && u.staff_status === 'inactive'))
       return res.status(403).json({ success: false, message: 'This account is deactivated.' });
@@ -42,7 +45,7 @@ exports.logout = async (req, res, next) => {
     await logActivity(req, 'Logout', 'Auth', `${req.session.user.username} logged out`);
     req.session.destroy((err) => {
       if (err) return next(err);
-      res.clearCookie('Coraluxenay.sid');
+      res.clearCookie('kabanay.sid');
       res.json({ success: true });
     });
   } catch (e) { next(e); }

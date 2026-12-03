@@ -5,14 +5,14 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const peso = (n) => '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const nl2br = (s) => esc(s).replace(/\n/g, '<br>');
-  const img = (p) => esc(p || '/images/Coraluxenay-logo.svg');
+  const img = (p) => esc(p || '/images/kabanay-logo.svg');
   const stars = (n) => '<span class="star">' + '★'.repeat(n) + '☆'.repeat(5 - n) + '</span>';
   const fmtDate = (d) => d ? new Date(String(d).replace(' ', 'T')).toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
   const qs = new URLSearchParams(location.search);
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
-  document.addEventListener('error', (e) => { const t = e.target; if (t.tagName === 'IMG' && !t.dataset.fb) { t.dataset.fb = '1'; t.src = '/images/Coraluxenay-logo.svg'; } }, true);
+  document.addEventListener('error', (e) => { const t = e.target; if (t.tagName === 'IMG' && !t.dataset.fb) { t.dataset.fb = '1'; t.src = '/images/kabanay-logo.svg'; } }, true);
 
   // ---------- API ----------
   let CSRF = null;
@@ -41,32 +41,32 @@
   // ---------- Layout ----------
   let S = {};
   function chrome() {
-    const name = S.resort_name || 'Coraluxenay';
+    const name = S.resort_name || 'Kabanay Beach Resort';
     const h = $('#site-header');
     if (h) h.innerHTML = `<nav class="navbar navbar-expand-lg navbar-dark px-lg-5">
-      <a href="/" class="navbar-brand ms-4 ms-lg-0"><h1 class="mb-0 text-primary">${esc(name.split(' ')[0])}</h1></a>
-      <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+      <a href="/" class="navbar-brand ms-4 ms-lg-0 d-flex align-items-center" aria-label="${esc(name)} - home"><img class="brand-logo" src="/images/kabanay-logo-light.svg" alt=""><span><span class="brand-name">${esc(name.split(' ')[0])}</span><span class="brand-sub">Beach Resort</span></span></a>
+      <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation" aria-controls="navbarCollapse" aria-expanded="false"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="navbarCollapse"><div class="navbar-nav mx-auto p-4 p-lg-0">
         <a href="/" class="nav-item nav-link">Home</a><a href="/about" class="nav-item nav-link">About</a>
-        <div class="nav-item dropdown"><a href="/rooms" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Rooms</a><div class="dropdown-menu m-0"><a href="/rooms" class="dropdown-item">All Rooms</a><a href="/booking" class="dropdown-item">Book a Room</a></div></div>
+        <div class="nav-item dropdown"><a href="/rooms" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Rooms/Cottage</a><div class="dropdown-menu m-0"><a href="/rooms" class="dropdown-item">All Rooms/Cottage</a><a href="/booking" class="dropdown-item">Book Now</a></div></div>
         <a href="/services" class="nav-item nav-link">Services</a><a href="/packages" class="nav-item nav-link">Packages</a>
         <div class="nav-item dropdown"><a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a><div class="dropdown-menu m-0">
           <a href="/gallery" class="dropdown-item">Gallery</a><a href="/testimonials" class="dropdown-item">Testimonials</a><a href="/blog" class="dropdown-item">Blog &amp; News</a><a href="/faqs" class="dropdown-item">FAQs</a>
           <a href="/check-booking" class="dropdown-item">Check My Booking</a><a href="/payment" class="dropdown-item">Submit Payment</a><a href="/review" class="dropdown-item">Write a Review</a></div></div>
         <a href="/contact" class="nav-item nav-link">Contact</a></div>
-        <a class="btn btn-primary d-none d-lg-flex" href="/rooms">Book Now</a></div></nav>`;
+        <a class="btn btn-sun d-none d-lg-flex" href="/rooms">Book Now</a></div></nav>`;
     const path = location.pathname.replace(/\/$/, '') || '/';
     $$('#navbarCollapse a.nav-link').forEach((a) => { if (a.getAttribute('href') === path) a.classList.add('active'); });
     const f = $('#site-footer');
     if (f) f.innerHTML = `<div class="container-fluid bg-dark text-light footer pt-5"><div class="container py-5"><div class="row g-5">
-      <div class="col-lg-3 col-md-6"><h4 class="text-white mb-4">Get in Touch</h4>
-        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>${esc(S.address || 'Resort address')}</p>
+      <div class="col-lg-3 col-md-6"><div class="brand-block mb-3"><img src="/images/kabanay-logo-light.svg" alt="${esc(name)}"></div><p class="small opacity-75">${esc(S.tagline || 'Sun, sand and island breeze.')}</p><h4 class="text-white mb-3 mt-4">Get in Touch</h4>
+        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>${esc(S.address || 'Kabanay Beach Resort')}</p>
         <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>${esc(S.phone || '')}</p><p class="mb-2"><i class="fa fa-envelope me-3"></i>${esc(S.email || '')}</p>
         <div class="d-flex pt-2">${S.facebook ? `<a class="btn btn-square btn-primary me-2" href="${esc(S.facebook)}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>` : ''}${S.instagram ? `<a class="btn btn-square btn-primary me-2" href="${esc(S.instagram)}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>` : ''}</div></div>
       <div class="col-lg-3 col-md-6"><h4 class="text-white mb-4">Quick Links</h4><a class="btn btn-link" href="/about">About Us</a><a class="btn btn-link" href="/contact">Contact Us</a><a class="btn btn-link" href="/services">Our Services</a><a class="btn btn-link" href="/faqs">FAQs</a><a class="btn btn-link" href="/check-booking">Check My Booking</a></div>
       <div class="col-lg-3 col-md-6"><h4 class="text-white mb-4">Gallery</h4><div class="row g-2" id="footer-gallery"></div></div>
       <div class="col-lg-3 col-md-6"><h4 class="text-white mb-4">Book Your Stay</h4><p>No account needed. Reserve a room in minutes and track it with your booking reference.</p><a href="/rooms" class="btn btn-primary py-2 px-4">Reserve Now</a></div></div></div>
-      <div class="container"><div class="copyright"><div class="row"><div class="col-md-6 text-center text-md-start mb-3 mb-md-0">&copy; <a href="/">${esc(name)}</a>, All Rights Reserved.</div>
+      <div class="container"><div class="copyright"><div class="row"><div class="col-md-6 text-center text-md-start mb-3 mb-md-0">&copy; ${new Date().getFullYear()} <a href="/">${esc(name)}</a>. All rights reserved.</div>
       <div class="col-md-6 text-center text-md-end"><a href="/admin/login">Staff Login</a></div></div></div></div></div>
       <a href="#" class="btn btn-primary btn-lg-square back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>`;
     api('/api/gallery?limit=6').then((r) => { const g = $('#footer-gallery'); if (g) g.innerHTML = r.data.map((x) => `<div class="col-4"><img class="img-fluid rounded border p-1 w-100" src="${img(x.image_path)}" alt="${esc(x.title)}"></div>`).join(''); }).catch(() => {});
@@ -76,8 +76,8 @@
   function roomCard(r, extra = '') {
     const am = (r.amenities || '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 3);
     return `<div class="col-lg-6 col-xl-4 wow fadeIn"><div class="room-item bg-white rounded d-flex h-100 p-4">
-      <div class="bg-light rounded overflow-hidden flex-shrink-0 d-flex flex-column justify-content-between text-center pb-4 me-3" style="width:90px">
-        <div class="bg-primary text-white py-3"><h6 class="text-white mb-0">${peso(r.price_per_night)}</h6><small>Per Night</small></div>
+      <div class="bg-light rounded overflow-hidden flex-shrink-0 d-flex flex-column justify-content-between text-center pb-4 me-3" style="width:104px">
+        <div class="bg-primary text-white py-3"><h6 class="text-white mb-0" style="font-size:.9rem">${peso(r.price_per_night).replace(".00","")}</h6><small>Per Night</small></div>
         <div><i class="fa fa-users text-primary"></i><p class="small mb-0">${r.capacity} Guests</p></div>
         <div><i class="fa fa-bed text-primary"></i><p class="small mb-0">${esc(r.bed_configuration || r.room_type)}</p></div>
         ${am.slice(0, 2).map((a) => `<div><i class="fa fa-check text-primary"></i><p class="small mb-0">${esc(a)}</p></div>`).join('')}</div>
@@ -85,6 +85,7 @@
         <div class="position-absolute top-0 start-0 text-white small py-1 px-3">${esc(r.room_type)}</div></div>
         <a href="/room?id=${r.room_id}${extra}" class="h5 d-inline-block">${esc(r.room_name)}</a>
         <p>${esc((r.description || '').slice(0, 90))}${(r.description || '').length > 90 ? '…' : ''}</p>
+        ${r.available_units !== undefined ? `<p class="small text-success mb-2"><i class="fa fa-check-circle"></i> ${r.available_units} of ${r.quantity} available on your dates</p>` : ''}
         <a href="/booking?room=${r.room_id}${extra}" class="btn btn-primary w-100 py-2">Book Now</a></div></div></div>`;
   }
   const serviceCard = (s) => `<div class="col-md-6 col-lg-4 col-xl-3 wow fadeIn"><div class="service-item rounded text-center h-100 px-4 py-5">
@@ -124,23 +125,23 @@
     $('#about-text') && ($('#about-text').textContent = S.about_text || '');
   };
   pages.about = () => {
-    $('#a-text').innerHTML = nl2br(S.about_text || 'Welcome to Coraluxenay Resort.');
+    $('#a-text').innerHTML = nl2br(S.about_text || 'Welcome to ' + (S.resort_name || 'Kabanay Beach Resort') + '.');
     $('#a-history').innerHTML = nl2br(S.about_history || '');
     $('#a-mission').innerHTML = nl2br(S.mission || ''); $('#a-vision').innerHTML = nl2br(S.vision || '');
     api('/api/services').then((r) => { $('#a-amenities').innerHTML = r.data.map((s) => `<li class="mb-1"><i class="fa fa-check text-primary me-2"></i>${esc(s.service_name)}</li>`).join(''); });
   };
   pages.rooms = async () => {
     const f = $('#room-filter'); const list = $('#room-list');
-    if (qs.get('check_in')) f.check_in.value = qs.get('check_in'); if (qs.get('check_out')) f.check_out.value = qs.get('check_out'); if (qs.get('guests')) f.guests.value = qs.get('guests');
+    if (qs.get('check_in')) f.check_in.value = qs.get('check_in'); if (qs.get('check_out')) f.check_out.value = qs.get('check_out'); if (qs.get('guests')) f.guests.value = qs.get('guests'); if (qs.get('quantity')) f.quantity.value = qs.get('quantity');
     f.check_in.min = today();
     f.check_in.addEventListener('change', () => { f.check_out.min = addDays(f.check_in.value, 1); if (f.check_out.value <= f.check_in.value) f.check_out.value = ''; });
     async function load() {
       loading(list);
-      const p = new URLSearchParams(); ['check_in', 'check_out', 'guests'].forEach((k) => f[k].value && p.set(k, f[k].value));
+      const p = new URLSearchParams(); ['check_in', 'check_out', 'guests', 'quantity'].forEach((k) => f[k] && f[k].value && p.set(k, f[k].value));
       if ((f.check_in.value && !f.check_out.value) || (!f.check_in.value && f.check_out.value)) { list.innerHTML = '<div class="col-12"><div class="alert alert-warning">Please choose both check-in and check-out dates.</div></div>'; return; }
       try {
         const r = await api('/api/rooms?' + p);
-        const extra = f.check_in.value ? `&check_in=${f.check_in.value}&check_out=${f.check_out.value}&adults=${f.guests.value || 1}` : '';
+        const extra = f.check_in.value ? `&check_in=${f.check_in.value}&check_out=${f.check_out.value}&adults=${f.guests.value || 1}&quantity=${f.quantity ? f.quantity.value || 1 : 1}` : '';
         grid(list, r.data, (x) => roomCard(x, extra), f.check_in.value ? 'No rooms are available for those dates. Try different dates.' : 'No rooms available.');
       } catch (e) { list.innerHTML = `<div class="col-12"><div class="alert alert-danger">${esc(e.message)}</div></div>`; }
     }
@@ -158,6 +159,7 @@
         <h4 class="text-primary">${peso(r.price_per_night)} <small class="text-muted fs-6">/ night</small></h4>
         <p>${nl2br(r.description)}</p><ul class="list-unstyled"><li><i class="fa fa-users text-primary me-2"></i>Up to ${r.capacity} guests</li>${r.bed_configuration ? `<li><i class="fa fa-bed text-primary me-2"></i>${esc(r.bed_configuration)}</li>` : ''}${am.map((a) => `<li><i class="fa fa-check text-primary me-2"></i>${esc(a)}</li>`).join('')}</ul>
         <form id="avail" class="row g-2 bg-light rounded p-3"><div class="col-6"><label class="form-label small">Check-in</label><input type="date" name="ci" class="form-control" required></div><div class="col-6"><label class="form-label small">Check-out</label><input type="date" name="co" class="form-control" required></div>
+        <div class="col-12"><label class="form-label small">Quantity (units)</label><input type="number" name="qty" class="form-control" min="1" value="${qs.get('quantity') || 1}" required></div>
         <div class="col-6"><label class="form-label small">Adults</label><input type="number" name="ad" class="form-control" min="1" value="${qs.get('adults') || 2}" required></div><div class="col-6"><label class="form-label small">Children</label><input type="number" name="ch" class="form-control" min="0" value="0"></div>
         <div class="col-12"><button class="btn btn-outline-primary w-100">Check Availability</button></div><div class="col-12" id="avail-out"></div></form></div></div>`;
       $$('.thumb', box).forEach((t) => t.addEventListener('click', () => { $('#room-main').src = t.src; }));
@@ -166,8 +168,8 @@
       f.addEventListener('submit', async (e) => {
         e.preventDefault(); const out = $('#avail-out');
         try {
-          const q = (await api('/api/bookings/quote', { method: 'POST', body: { room_id: r.room_id, check_in: f.ci.value, check_out: f.co.value, adults: f.ad.value, children: f.ch.value } })).quote;
-          out.innerHTML = `<div class="alert alert-success mb-2">Available! ${q.nights} night(s) = <b>${peso(q.room_total)}</b></div><a class="btn btn-primary w-100" href="/booking?room=${r.room_id}&check_in=${f.ci.value}&check_out=${f.co.value}&adults=${f.ad.value}&children=${f.ch.value}">Proceed to Booking</a>`;
+          const q = (await api('/api/bookings/quote', { method: 'POST', body: { room_id: r.room_id, check_in: f.ci.value, check_out: f.co.value, quantity: f.qty.value, adults: f.ad.value, children: f.ch.value } })).quote;
+          out.innerHTML = `<div class="alert alert-success mb-2">Available! ${q.quantity} unit(s) × ${q.nights} night(s) = <b>${peso(q.room_total)}</b> <small class="text-muted">(${q.available_units} of ${q.room.total_units} free)</small></div><a class="btn btn-primary w-100" href="/booking?room=${r.room_id}&check_in=${f.ci.value}&check_out=${f.co.value}&quantity=${f.qty.value}&adults=${f.ad.value}&children=${f.ch.value}">Proceed to Booking</a>`;
         } catch (er) { out.innerHTML = `<div class="alert alert-danger mb-0">${esc(er.message)}</div>`; }
       });
     } catch (e) { errBox(box, e); }
@@ -205,11 +207,11 @@
     const el = $('#post-box'); loading(el);
     try {
       const p = (await api('/api/blog/posts/' + encodeURIComponent(qs.get('slug') || ''))).data;
-      document.title = p.title + ' - Coraluxenay';
+      document.title = p.title + ' - kabanay';
       el.innerHTML = `<h1 class="display-5">${esc(p.title)}</h1><p class="text-muted"><i class="fa fa-user me-1"></i>${esc(p.author || 'Admin')} &middot; <i class="fa fa-folder me-1"></i>${esc(p.category_name || 'News')} &middot; ${fmtDate(p.published_at)}</p>
         ${p.featured_image ? `<img src="${img(p.featured_image)}" class="img-fluid rounded mb-4 w-100" alt="">` : ''}<div class="mb-5 fs-5">${nl2br(p.content)}</div>
         <h4>Comments (${p.comments.length})</h4>${p.comments.map((c) => `<div class="border rounded p-3 mb-2"><b>${esc(c.guest_name)}</b> <small class="text-muted">${fmtDate(c.created_at)}</small><p class="mb-0">${nl2br(c.comment)}</p></div>`).join('') || '<p class="text-muted">No comments yet.</p>'}
-        <form id="cmt" class="mt-4 row g-2"><h5>Leave a comment</h5><div class="col-md-6"><input class="form-control" name="guest_name" Coraluxenay-logo="Your name" required maxlength="100"></div><div class="col-md-6"><input class="form-control" type="email" name="email" Coraluxenay-logo="Email (optional)"></div><div class="col-12"><textarea class="form-control" name="comment" rows="3" Coraluxenay-logo="Your comment" required maxlength="1000"></textarea></div><div class="col-12"><button class="btn btn-primary px-4">Submit</button><small class="text-muted ms-2">Comments appear after moderation.</small></div></form>`;
+        <form id="cmt" class="mt-4 row g-2"><h5>Leave a comment</h5><div class="col-md-6"><input class="form-control" name="guest_name" kabanay-logo="Your name" required maxlength="100"></div><div class="col-md-6"><input class="form-control" type="email" name="email" kabanay-logo="Email (optional)"></div><div class="col-12"><textarea class="form-control" name="comment" rows="3" kabanay-logo="Your comment" required maxlength="1000"></textarea></div><div class="col-12"><button class="btn btn-primary px-4">Submit</button><small class="text-muted ms-2">Comments appear after moderation.</small></div></form>`;
       $('#cmt').addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target; const b = $('button', f);
         try { const r = await busy(b, () => api(`/api/blog/posts/${encodeURIComponent(p.slug)}/comments`, { method: 'POST', body: Object.fromEntries(new FormData(f)) })); toast(r.message); f.reset(); } catch (er) { toast(er.message, 'danger'); } });
     } catch (e) { errBox(el, e); }
@@ -229,17 +231,17 @@
     const st = { rooms: [], services: [], packages: [], step: 1, quote: null };
     const f = $('#bk'); f.addEventListener('submit', (e) => e.preventDefault());
     try { [st.rooms, st.services, st.packages] = (await Promise.all([api('/api/rooms'), api('/api/services'), api('/api/packages')])).map((r) => r.data); } catch (e) { return errBox($('#bk-wrap'), e); }
-    const sel = f.room_id; sel.innerHTML = '<option value="">Select a room…</option>' + st.rooms.map((r) => `<option value="${r.room_id}">${esc(r.room_name)} - ${peso(r.price_per_night)}/night (max ${r.capacity})</option>`).join('');
+    const sel = f.room_id; sel.innerHTML = '<option value="">Select a room…</option>' + st.rooms.map((r) => `<option value="${r.room_id}">${esc(r.room_name)} - ${peso(r.price_per_night)}/night (max ${r.capacity} guests per unit; ${r.quantity} unit${r.quantity == 1 ? '' : 's'})</option>`).join('');
     if (qs.get('room')) sel.value = qs.get('room');
     f.check_in.min = today(); if (qs.get('check_in')) f.check_in.value = qs.get('check_in'); if (qs.get('check_out')) f.check_out.value = qs.get('check_out');
-    if (qs.get('adults')) f.adults.value = qs.get('adults'); if (qs.get('children')) f.children.value = qs.get('children');
+    if (qs.get('quantity')) f.quantity.value = qs.get('quantity'); if (qs.get('adults')) f.adults.value = qs.get('adults'); if (qs.get('children')) f.children.value = qs.get('children');
     f.check_in.addEventListener('change', () => { f.check_out.min = addDays(f.check_in.value, 1); });
     $('#pk-list').innerHTML = `<div class="form-check mb-2"><input class="form-check-input" type="radio" name="package_id" id="pk0" value="" checked><label class="form-check-label" for="pk0">No package</label></div>` +
       st.packages.map((p) => `<div class="form-check mb-2"><input class="form-check-input" type="radio" name="package_id" id="pk${p.package_id}" value="${p.package_id}" ${qs.get('package') == p.package_id ? 'checked' : ''}><label class="form-check-label" for="pk${p.package_id}"><b>${esc(p.package_name)}</b> - ${peso(p.price)}${Number(p.discount) > 0 ? ` (save ${peso(p.discount)})` : ''}<br><small class="text-muted">${esc(p.included_services || p.description || '')}</small></label></div>`).join('');
     $('#sv-list').innerHTML = st.services.filter((s) => true).map((s) => `<div class="d-flex align-items-center mb-2"><div class="form-check flex-grow-1"><input class="form-check-input sv" type="checkbox" id="sv${s.service_id}" value="${s.service_id}"><label class="form-check-label" for="sv${s.service_id}">${esc(s.service_name)} <small class="text-muted">- ${Number(s.price) ? peso(s.price) : 'Free'}</small></label></div><input type="number" min="1" max="20" value="1" class="form-control form-control-sm sq" style="width:70px" data-for="${s.service_id}" aria-label="Quantity"></div>`).join('') || '<p class="text-muted">No add-on services available.</p>';
     const show = (n) => { st.step = n; $$('.bk-step').forEach((e) => { e.hidden = Number(e.dataset.step) !== n; }); $$('.step-pill').forEach((e) => { const k = Number(e.dataset.step); e.className = 'step-pill ' + (k === n ? 'active' : k < n ? 'done' : ''); }); window.scrollTo({ top: 120, behavior: 'smooth' }); };
     const payload = () => ({
-      room_id: f.room_id.value, check_in: f.check_in.value, check_out: f.check_out.value, adults: f.adults.value, children: f.children.value || 0,
+      room_id: f.room_id.value, check_in: f.check_in.value, check_out: f.check_out.value, quantity: f.quantity.value || 1, adults: f.adults.value, children: f.children.value || 0,
       package_id: (f.querySelector('input[name=package_id]:checked') || {}).value || null,
       services: $$('.sv:checked').map((c) => ({ service_id: c.value, quantity: ($(`.sq[data-for="${c.value}"]`) || {}).value || 1 })),
       full_name: f.full_name.value, email: f.email.value, contact_number: f.contact_number.value, address: f.address.value, special_requests: f.special_requests.value
@@ -248,10 +250,10 @@
     const showErr = (id, m) => { $(id).innerHTML = m ? `<div class="alert alert-danger">${esc(m)}</div>` : ''; };
     $('#btn-avail').addEventListener('click', async (e) => {
       showErr('#err1', ''); if (!f.room_id.value) return showErr('#err1', 'Please select a room.');
-      try { st.quote = await busy(e.currentTarget, getQuote); $('#avail-ok').innerHTML = `<div class="alert alert-success">Great news - <b>${esc(st.quote.room.room_name)}</b> is available for ${st.quote.nights} night(s) (${peso(st.quote.room_total)}).</div>`; $('#next1').disabled = false; }
+      try { st.quote = await busy(e.currentTarget, getQuote); $('#avail-ok').innerHTML = `<div class="alert alert-success">Great news - <b>${esc(st.quote.room.room_name)}</b> is available: <b>${st.quote.quantity}</b> unit(s) for ${st.quote.nights} night(s) (${peso(st.quote.room_total)}). <small class="text-muted">${st.quote.available_units} of ${st.quote.room.total_units} unit(s) free on these dates.</small></div>`; $('#next1').disabled = false; }
       catch (er) { $('#next1').disabled = true; $('#avail-ok').innerHTML = ''; showErr('#err1', er.message); }
     });
-    ['room_id', 'check_in', 'check_out', 'adults', 'children'].forEach((n) => f[n].addEventListener('change', () => { $('#next1').disabled = true; $('#avail-ok').innerHTML = ''; }));
+    ['room_id', 'check_in', 'check_out', 'quantity', 'adults', 'children'].forEach((n) => f[n].addEventListener('change', () => { $('#next1').disabled = true; $('#avail-ok').innerHTML = ''; }));
     $('#next1').addEventListener('click', () => show(2));
     $$('.back').forEach((b) => b.addEventListener('click', () => show(st.step - 1)));
     $('#next2').addEventListener('click', () => {
@@ -266,8 +268,8 @@
       try { const q = await busy(e.currentTarget, getQuote); st.quote = q;
         const p = payload();
         $('#summary').innerHTML = `<table class="table price-table"><tbody>
-          <tr><td>Guest</td><td>${esc(p.full_name)} (${esc(p.email)})</td></tr><tr><td>Room</td><td>${esc(q.room.room_name)}</td></tr><tr><td>Stay</td><td>${esc(p.check_in)} → ${esc(p.check_out)} (${q.nights} night/s)</td></tr><tr><td>Guests</td><td>${q.guests}</td></tr>
-          <tr><td>Room (${q.nights} × ${peso(q.room.price_per_night)})</td><td>${peso(q.room_total)}</td></tr>
+          <tr><td>Guest</td><td>${esc(p.full_name)} (${esc(p.email)})</td></tr><tr><td>Room</td><td>${esc(q.room.room_name)} × ${q.quantity}</td></tr><tr><td>Stay</td><td>${esc(p.check_in)} → ${esc(p.check_out)} (${q.nights} night/s)</td></tr><tr><td>Guests</td><td>${q.guests}</td></tr>
+          <tr><td>Room (${q.nights} night/s × ${q.quantity} unit/s × ${peso(q.room.price_per_night)})</td><td>${peso(q.room_total)}</td></tr>
           ${q.package ? `<tr><td>Package: ${esc(q.package.name)}</td><td>${peso(q.package_total)}</td></tr>` : ''}
           ${q.services.map((s) => `<tr><td>${esc(s.name)} × ${s.quantity}</td><td>${peso(s.subtotal)}</td></tr>`).join('')}
           ${q.discount > 0 ? `<tr class="text-success"><td>Discount</td><td>-${peso(q.discount)}</td></tr>` : ''}
@@ -296,7 +298,7 @@
     const canPay = !['Cancelled', 'Rejected'].includes(b.booking_status) && b.payment_status !== 'Paid';
     el.innerHTML = `<div class="bg-white rounded shadow-sm p-4 mb-4">${isConfirm ? '<div class="alert alert-success no-print"><b>Thank you!</b> Your reservation was received and is pending confirmation. Please keep your booking reference.</div>' : ''}
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><div><small class="text-muted">Booking reference</small><h2 class="mb-0 text-primary">${esc(b.booking_reference)}</h2></div><div>${badge(b.booking_status)} ${badge(b.payment_status)}</div></div>
-      <div class="row g-3"><div class="col-md-6"><table class="table table-sm"><tbody><tr><th>Guest</th><td>${esc(b.full_name)}</td></tr><tr><th>Email</th><td>${esc(b.email)}</td></tr><tr><th>Room</th><td>${esc(b.room_name)} (${esc(b.room_type)})</td></tr><tr><th>Check-in</th><td>${fmtDate(b.check_in_date)}</td></tr><tr><th>Check-out</th><td>${fmtDate(b.check_out_date)}</td></tr><tr><th>Nights</th><td>${b.number_of_nights}</td></tr><tr><th>Guests</th><td>${b.number_of_guests} (${b.number_of_adults} adults, ${b.number_of_children} children)</td></tr><tr><th>Booked on</th><td>${fmtDate(b.created_at)}</td></tr></tbody></table></div>
+      <div class="row g-3"><div class="col-md-6"><table class="table table-sm"><tbody><tr><th>Guest</th><td>${esc(b.full_name)}</td></tr><tr><th>Email</th><td>${esc(b.email)}</td></tr><tr><th>Room</th><td>${esc(b.room_name)} (${esc(b.room_type)}) × ${b.quantity}</td></tr><tr><th>Check-in</th><td>${fmtDate(b.check_in_date)}</td></tr><tr><th>Check-out</th><td>${fmtDate(b.check_out_date)}</td></tr><tr><th>Nights</th><td>${b.number_of_nights}</td></tr><tr><th>Guests</th><td>${b.number_of_guests} (${b.number_of_adults} adults, ${b.number_of_children} children)</td></tr><tr><th>Booked on</th><td>${fmtDate(b.created_at)}</td></tr></tbody></table></div>
       <div class="col-md-6"><table class="table table-sm price-table"><tbody><tr><td>Room</td><td>${peso(b.room_total)}</td></tr>${b.packages.map((p) => `<tr><td>Package: ${esc(p.package_name)}</td><td>${peso(p.unit_price)}</td></tr>`).join('')}${b.services.map((s) => `<tr><td>${esc(s.service_name)} × ${s.quantity}</td><td>${peso(s.subtotal)}</td></tr>`).join('')}${Number(b.discount) > 0 ? `<tr class="text-success"><td>Discount</td><td>-${peso(b.discount)}</td></tr>` : ''}<tr class="fw-bold"><td>Total</td><td>${peso(b.total_amount)}</td></tr><tr><td>Balance due</td><td>${peso(balance)}</td></tr></tbody></table></div></div>
       ${b.special_requests ? `<p><b>Special requests:</b> ${esc(b.special_requests)}</p>` : ''}
       <div class="bg-light rounded p-3 mb-3"><h6>Payment instructions</h6><div>${nl2br(S.payment_instructions || 'Please contact the resort for payment instructions.')}</div></div>

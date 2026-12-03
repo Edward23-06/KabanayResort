@@ -1,4 +1,28 @@
-/********** Template CSS **********/
+/********** Kabanay Beach Resort theme **********/
+:root{
+  --kb-ocean:#1c8040; --kb-ocean-dark:#005a32; --kb-deep:#06361f; --kb-g1:#edf8e9; --kb-g2:#c7e9c0; --kb-g3:#a1d99b; --kb-g4:#74c476; --kb-g5:#41ab5d; --kb-g6:#238b45; --kb-g7:#005a32; --kb-sun:#f59f00; --kb-sun-dark:#d98900;
+  --kb-palm:#2b8a3e; --kb-sand:#edf8e9; --kb-ink:#1f2d33;
+  --bs-primary:#1c8040; --bs-primary-rgb:28,128,64; --bs-dark:#06361f; --bs-light:#edf8e9;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--kb-ink);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,.h1,.h2,.h3,.h4,.display-1,.display-2,.display-3,.display-4,.display-5{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:-.01em}
+.text-primary{color:var(--kb-ocean)!important}
+.bg-primary{background-color:var(--kb-ocean)!important}
+.border-primary{border-color:var(--kb-ocean)!important}
+.bg-light{background-color:var(--kb-sand)!important}
+.text-accent{color:var(--kb-sun)!important}
+.btn-primary{background:var(--kb-ocean);border-color:var(--kb-ocean);color:#fff}
+.btn-primary:hover,.btn-primary:focus,.btn-primary:active{background:var(--kb-ocean-dark)!important;border-color:var(--kb-ocean-dark)!important;color:#fff}
+.btn-outline-primary{color:var(--kb-ocean);border-color:var(--kb-ocean)}
+.btn-outline-primary:hover,.btn-outline-primary:focus{background:var(--kb-ocean);border-color:var(--kb-ocean);color:#fff}
+.btn-sun{background:var(--kb-sun);border-color:var(--kb-sun);color:#1b1b1b;font-weight:600;letter-spacing:.3px}
+.btn-sun:hover,.btn-sun:focus{background:var(--kb-sun-dark);border-color:var(--kb-sun-dark);color:#111}
+.btn{border-radius:.6rem}
+.form-control,.form-select{border-radius:.6rem}
+.form-control:focus,.form-select:focus{border-color:var(--kb-ocean);box-shadow:0 0 0 .2rem rgba(28,128,64,.18)}
+a{color:var(--kb-ocean)}a:hover{color:var(--kb-ocean-dark)}
+:focus-visible{outline:3px solid var(--kb-sun);outline-offset:2px}
 
 .back-to-top {
     position: fixed !important;
@@ -63,9 +87,10 @@
 .btn.btn-dark,
 .btn.btn-primary {
     position: relative;
-    font-family: 'Yeseva One', serif;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
     color: #FFFFFF;
-    letter-spacing: 1px;
+    letter-spacing: .5px;
 }
 
 .btn-square {
@@ -101,21 +126,27 @@
     left: 0;
     z-index: 9;
     transition: .5s;
-    background: rgba(6, 131, 47, 0.753);
+    background: linear-gradient(rgba(3,38,22,.78), rgba(3,38,22,0));
 }
+.navbar.bg-dark{background:var(--kb-deep)!important}
+.navbar-brand .brand-logo{height:64px;width:auto;margin-right:.6rem}
+.navbar-brand .brand-name{font-family:'Playfair Display',serif;font-weight:700;color:#fff;font-size:1.5rem;line-height:1}
+.navbar-brand .brand-sub{display:block;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--kb-sun);margin-top:.25rem}
+.navbar-dark .navbar-toggler{border-color:rgba(255,255,255,.5)}
 
 .navbar .navbar-nav .nav-link {
     margin-right: 25px;
     padding: 40px 0;
     color: var(--bs-white);
-    font-size: 18px;
+    font-size: 16px;
+    font-weight: 500;
     outline: none;
     transition: .5s;
 }
 
 .navbar .navbar-nav .nav-link:hover,
 .navbar .navbar-nav .nav-link.active {
-    color: var(--bs-primary);
+    color: var(--kb-sun);
 }
 
 @media (max-width: 991.98px) {
@@ -170,7 +201,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(9, 230, 93, 0.753);
+    background: rgba(6,54,31, .55);
     z-index: 1;
 }
 
@@ -208,7 +239,7 @@
 
 /*** Fact ***/
 .fact-counter {
-    background: linear-gradient(rgba(9, 102, 16, 0.527), rgba(8, 90, 12, 0.5)), url(../img/image_2.jpg) center center no-repeat;
+    background: linear-gradient(rgba(0,90,50, .82), rgba(6,54,31, .86)), url(../images/image_2.jpg) center center no-repeat;
     background-size: cover;
 }
 
@@ -232,7 +263,7 @@
 }
 
 .room-item .room-detail .position-absolute {
-    background: rgba(14, 42, 74, .5);
+    background: rgba(6,54,31, .55);
 }
 
 
@@ -376,7 +407,7 @@
 }
 
 .footer .btn.btn-link:hover {
-    color: var(--bs-primary);
+    color: var(--kb-sun);
     letter-spacing: 1px;
     box-shadow: none;
 }
@@ -387,20 +418,21 @@
 }
 
 .footer .copyright a {
-    color: var(--bs-primary);
+    color: var(--kb-sun);
 }
 
 .footer .copyright a:hover {
     color: var(--bs-light);
 }
 
-/*** Coraluxe additions ***/
-.page-header { background: linear-gradient(rgba(171, 194, 230, 0.85), rgba(40,113,43,.85)), #071c10; padding: 170px 0 70px; }
+/*** Kabanay additions ***/
+.page-header { background: linear-gradient(rgba(6,54,31,.72), rgba(0,90,50,.78)), url(../images/image_2.jpg) center 60%/cover, #06361f; padding: 170px 0 70px; }
+.page-header .text-primary{color:var(--kb-sun)!important}
 .card-img-fixed { width: 100%; height: 220px; object-fit: cover; }
 .room-card .card-img-fixed { border-radius: .5rem .5rem 0 0; }
 .step-pill { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .9rem; border-radius: 2rem; background: #f1f3f6; color: #555; font-size: .9rem; }
-.step-pill.active { background: var(--bs-primary); color: #fff; }
-.step-pill.done { background: #d6ebe0; color: #1a6a43; }
+.step-pill.active { background: var(--kb-ocean); color: #fff; }
+.step-pill.done { background: #c7e9c0; color: #005a32; }
 .gallery-item img { width: 100%; height: 230px; object-fit: cover; cursor: zoom-in; transition: .3s; }
 .gallery-item img:hover { transform: scale(1.03); }
 .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 100000; }
@@ -415,3 +447,26 @@
   .navbar, .footer, .back-to-top, .no-print, .page-header, #spinner { display: none !important; }
   body { background: #fff; }
 }
+
+/* hero */
+.hero{position:relative;min-height:720px;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(3,38,22,.6) 0%,rgba(3,38,22,.35) 45%,rgba(3,38,22,.78) 100%),url(../images/image_1.jpg) center 40%/cover,linear-gradient(135deg,#06361f,#1c8040)}
+.hero-inner{min-height:720px}
+.hero .eyebrow{font-family:'Dancing Script',cursive;font-size:1.9rem;color:var(--kb-sun)}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .search-card{max-width:860px;border-radius:1rem;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.hero .hero-badges{display:flex;gap:.6rem 1.4rem;flex-wrap:wrap;justify-content:center;margin-top:1.6rem;font-size:.95rem}
+.hero .hero-badges span{opacity:.95}.hero .hero-badges i{color:var(--kb-sun);margin-right:.4rem}
+.wave-divider{display:block;width:100%;height:60px;margin-top:-1px}
+/* cards */
+.room-card,.service-item,.blog-item,.card{border-radius:.9rem}
+.room-card{overflow:hidden;border:0;box-shadow:0 8px 28px rgba(6,54,31,.08);transition:transform .3s,box-shadow .3s}
+.room-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(6,54,31,.15)}
+.fact-counter i{color:var(--kb-sun)}
+.footer.bg-dark,.bg-dark{background-color:var(--kb-deep)!important}
+.footer .brand-block img{height:84px;width:auto}
+.back-to-top{border-radius:50%!important}
+.amenity-chip{display:inline-block;background:var(--kb-g2);color:var(--kb-g7);border-radius:2rem;padding:.15rem .7rem;font-size:.8rem;margin:0 .25rem .25rem 0}
+@media (max-width:991.98px){.navbar{background:var(--kb-deep)}.navbar-brand .brand-logo{height:48px}.hero,.hero-inner{min-height:620px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:575.98px){.hero-inner{padding:110px 0 40px}.hero .display-2{font-size:2.4rem}.hero .eyebrow{font-size:1.5rem}}
+img[src$="kabanay-logo.svg"]{object-fit:contain!important;background:#edf8e9;padding:.5rem}

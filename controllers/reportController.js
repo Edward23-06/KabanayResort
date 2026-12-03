@@ -83,9 +83,9 @@ const builders = {
     const f = filters(q);
     const [rows] = await pool.query(`SELECT s.service_name, s.category, COUNT(DISTINCT bs.booking_id) bookings, SUM(bs.quantity) quantity, SUM(bs.subtotal) revenue FROM booking_services bs JOIN bookings b ON b.booking_id=bs.booking_id JOIN services s ON s.service_id=bs.service_id ${f.where ? f.where + ' AND' : 'WHERE'} b.booking_status NOT IN ('Rejected','Cancelled') GROUP BY s.service_id ORDER BY quantity DESC`, f.params);
     rows.forEach((r) => { r.bookings = num(r.bookings); r.quantity = num(r.quantity); r.revenue = num(r.revenue); });
-    const [[t]] = await pool.query(`SELECT COUNT(*) bookings, (SELECT COUNT(*) FROM booking_services bs JOIN bookings b2 ON b2.booking_id=bs.booking_id WHERE 1=1 ${f.and.replace(/\bb\./g, 'b2.')}) lines FROM bookings b ${f.where}`, [...f.params, ...f.params]);
+    const [[t]] = await pool.query(`SELECT COUNT(*) bookings, (SELECT COUNT(*) FROM booking_services bs JOIN bookings b2 ON b2.booking_id=bs.booking_id WHERE 1=1 ${f.and.replace(/\bb\./g, 'b2.')}) line_count FROM bookings b ${f.where}`, [...f.params, ...f.params]);
     return { title: 'Service Report', columns: [{ key: 'service_name', label: 'Service' }, { key: 'category', label: 'Category' }, { key: 'bookings', label: 'Bookings' }, { key: 'quantity', label: 'Qty sold' }, { key: 'revenue', label: 'Revenue (booking value)' }], rows, money: ['revenue'],
-      summary: { 'Service revenue': rows.reduce((a, r) => a + r.revenue, 0), 'Avg services per booking': t.bookings ? Math.round((num(t.lines) / t.bookings) * 100) / 100 : 0 } };
+      summary: { 'Service revenue': rows.reduce((a, r) => a + r.revenue, 0), 'Avg services per booking': t.bookings ? Math.round((num(t.line_count) / t.bookings) * 100) / 100 : 0 } };
   },
   async packages(q) {
     const f = filters(q);

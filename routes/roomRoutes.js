@@ -5,7 +5,7 @@ const { asyncH, httpError, isDate, todayStr } = require('../utils/helpers');
 const { requirePermission } = require('../middleware/roleMiddleware');
 const { uploader, publicPath, removeFile } = require('../middleware/uploadMiddleware');
 const { logActivity } = require('../utils/activityLog');
-const { ACTIVE } = require('../services/bookingService');
+const { withAvailability } = require('../services/bookingService');
 
 const crud = makeCrud({
   table: 'rooms', pk: 'room_id', module: 'Rooms', label: 'Room', searchCols: ['room_name', 'room_type'], filters: ['status', 'room_type'],
@@ -13,7 +13,8 @@ const crud = makeCrud({
     { name: 'room_name', label: 'Room name', type: 'str', required: true, max: 120 },
     { name: 'room_type', label: 'Room type', type: 'str', required: true, max: 60 },
     { name: 'description', type: 'text' },
-    { name: 'capacity', type: 'int', min: 1, max: 50, required: true },
+    { name: 'capacity', label: 'Guests per unit', type: 'int', min: 1, max: 50, required: true },
+    { name: 'quantity', label: 'Quantity (units)', type: 'int', min: 1, max: 500, default: 1 },
     { name: 'bed_configuration', label: 'Bed configuration', type: 'str', max: 100 },
     { name: 'price_per_night', label: 'Price per night', type: 'dec', required: true },
     { name: 'amenities', type: 'text' },
@@ -39,15 +40,15 @@ router.get('/', asyncH(async (req, res) => {
   const where = ["status='Available'"]; const p = [];
   if (req.query.featured) where.push('is_featured=1');
   if (req.query.type) { where.push('room_type=?'); p.push(req.query.type); }
+  const wanted = Math.max(1, parseInt(req.query.quantity, 10) || 1); // units requested
   const guests = parseInt(req.query.guests, 10);
-  if (guests > 0) { where.push('capacity>=?'); p.push(guests); }
+  if (guests > 0) { where.push('capacity*?>=? AND quantity>=?'); p.push(wanted, guests, wanted); }
+  else if (wanted > 1) { where.push('quantity>=?'); p.push(wanted); }
   const ci = req.query.check_in, co = req.query.check_out;
-  if (isDate(ci) && isDate(co)) {
-    if (ci < todayStr() || co <= ci) throw httpError(400, 'Please choose valid dates.');
-    where.push(`room_id NOT IN (SELECT room_id FROM bookings WHERE booking_status IN (?) AND check_in_date < ? AND check_out_date > ?)`);
-    p.push(ACTIVE, co, ci);
-  }
-  const [rooms] = await pool.query(`SELECT * FROM rooms WHERE ${where.join(' AND ')} ORDER BY is_featured DESC, price_per_night`, p);
+  const hasDates = isDate(ci) && isDate(co);
+  if (hasDates && (ci < todayStr() || co <= ci)) throw httpError(400, 'Please choose valid dates.');
+  let [rooms] = await pool.query(`SELECT * FROM rooms WHERE ${where.join(' AND ')} ORDER BY is_featured DESC, price_per_night`, p);
+  if (hasDates) rooms = (await withAvailability(pool, rooms, ci, co)).filter((r) => r.available_units >= wanted);
   res.json({ success: true, data: await withImages(rooms) });
 }));
 

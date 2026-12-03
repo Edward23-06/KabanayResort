@@ -2,52 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Home - Coraluxenay Resort</title>
+<title>Kabanay Beach Resort - Seaside Cottages &amp; Beach Getaway</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Coraluxenay Resort - book your beach getaway online. No account needed.">
+<meta name="description" content="Kabanay Beach Resort - seaside cottages, coconut-palm shade and island sunsets. Book your beach getaway online, no account needed.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 <link href="/css/animate.min.css" rel="stylesheet">
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/style.css" rel="stylesheet">
+<meta name="theme-color" content="#06361f"><link rel="icon" type="image/svg+xml" href="/images/kabanay-logo.svg"><meta property="og:title" content="Kabanay Beach Resort"><meta property="og:description" content="Seaside cottages, coconut-palm shade and island sunsets. Book online, no account needed."><meta property="og:type" content="website">
 </head>
 <body data-page="home">
 <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"><div class="spinner-grow text-primary" style="width:3rem;height:3rem" role="status"><span class="visually-hidden">Loading...</span></div></div>
 
 <div class="container-fluid p-0"><div id="site-header"></div>
-<div class="position-relative text-white text-center" style="min-height:700px;background:linear-gradient(rgb(128, 218, 145),rgba(14,42,74,.55)),url(/images/image_1.jpg) center/cover,linear-gradient(135deg,#0e2a4a,#1b8aa6);">
-  <div class="d-flex flex-column justify-content-center align-items-center" style="min-height:700px"><div class="container pt-5">
-    <p class="fs-4 font-dancing-script text-primary mb-2 animated slideInDown">Wellcome to Coraluxenay Beach Resort</p>
-    <h1 class="display-1 text-white mb-4 animated slideInDown">Your Luxurious Beach Escape</h1>
-    <p class="fs-5 mb-4">Book your stay online in minutes. No account required.</p>
-    <form class="row g-2 justify-content-center bg-white rounded p-3 mx-auto text-dark" style="max-width:820px" action="/rooms" method="get">
-      <div class="col-md-3"><input type="date" class="form-control" name="check_in" id="h-ci" required aria-label="Check-in"></div>
-      <div class="col-md-3"><input type="date" class="form-control" name="check_out" id="h-co" required aria-label="Check-out"></div>
-      <div class="col-md-3"><input type="number" class="form-control" name="guests" min="1" value="2" aria-label="Guests"></div>
-      <div class="col-md-3"><button class="btn btn-primary w-100 py-2">Check Availability</button></div></form></div></div></div></div>
+<div class="hero">
+  <div class="d-flex flex-column justify-content-center align-items-center hero-inner"><div class="container pt-5">
+    <p class="eyebrow mb-2 animated slideInDown">Welcome to Kabanay Beach Resort</p>
+    <h1 class="display-2 text-white mb-3 animated slideInDown">Sun, Sand &amp; Island Breeze</h1>
+    <p class="fs-5 mb-4 mx-auto" style="max-width:640px">Thatched cottages by the sea, coconut-palm shade and sunsets worth staying for. Book your stay online in minutes &mdash; no account required.</p>
+    <form class="row g-2 justify-content-center align-items-end bg-white rounded p-3 mx-auto text-dark text-start search-card" action="/rooms" method="get">
+      <div class="col-md-3"><label class="form-label small mb-1 fw-semibold" for="h-ci">Check-in</label><input type="date" class="form-control" name="check_in" id="h-ci" required></div>
+      <div class="col-md-3"><label class="form-label small mb-1 fw-semibold" for="h-co">Check-out</label><input type="date" class="form-control" name="check_out" id="h-co" required></div>
+      <div class="col-md-3"><label class="form-label small mb-1 fw-semibold" for="h-g">Guests</label><input type="number" class="form-control" name="guests" id="h-g" min="1" value="2"></div>
+      <div class="col-md-3"><button class="btn btn-sun w-100 py-2">Check Availability</button></div></form>
+    <div class="hero-badges"><span><i class="fa fa-umbrella-beach"></i>Beachfront cottages</span><span><i class="fa fa-tree"></i>Coconut-palm grounds</span><span><i class="fa fa-sun"></i>Sunset sea views</span><span><i class="fa fa-lock"></i>Secure online booking</span></div></div></div></div>
 
 <div class="container-fluid py-6"><div class="container"><div class="row g-5 align-items-center">
-  <div class="col-lg-6 wow fadeIn"><p class="fs-4 font-dancing-script text-primary mb-0">About Us</p><h1 class="display-5 mb-4">A Hidden Paradise by the Sea</h1><p id="about-text" class="mb-4"></p><a class="btn btn-primary py-3 px-5" href="/about">Learn More</a></div>
-  <div class="col-lg-6 wow fadeIn"><img class="img-fluid rounded w-100" style="max-height:400px;object-fit:cover" src="/images/about.jpg" alt="Coraluxenay Resort"></div></div></div></div>
+  <div class="col-lg-6 wow fadeIn"><p class="fs-4 font-dancing-script text-primary mb-0">About Us</p><h1 class="display-5 mb-4">Palm Shade, Open Sea &amp; Island Sunsets</h1><p id="about-text" class="mb-4"></p><a class="btn btn-primary py-3 px-5" href="/about">Learn More</a></div>
+  <div class="col-lg-6 wow fadeIn"><img class="img-fluid rounded w-100" style="max-height:400px;object-fit:cover" src="/images/image_2.jpg" alt="Thatched beach gazebo and coconut palms at Kabanay Beach Resort"></div></div></div></div>
 
 <div class="container-fluid fact-counter py-5"><div class="container"><div class="row g-5 text-center text-white">
-  <div class="col-sm-6 col-lg-3"><i class="fa fa-bed fa-3x mb-2"></i><h1 class="display-5 text-white" id="f-rooms">0</h1><h5 class="text-white mb-0">Rooms</h5></div>
+  <div class="col-sm-6 col-lg-3"><i class="fa fa-bed fa-3x mb-2"></i><h1 class="display-5 text-white" id="f-rooms">0</h1><h5 class="text-white mb-0">Rooms &amp; Cottages</h5></div>
   <div class="col-sm-6 col-lg-3"><i class="fa fa-smile fa-3x mb-2"></i><h1 class="display-5 text-white" id="f-guests">0</h1><h5 class="text-white mb-0">Happy Guests</h5></div>
   <div class="col-sm-6 col-lg-3"><i class="fa fa-users fa-3x mb-2"></i><h1 class="display-5 text-white" id="f-team">0</h1><h5 class="text-white mb-0">Team Members</h5></div>
   <div class="col-sm-6 col-lg-3"><i class="fa fa-star fa-3x mb-2"></i><h1 class="display-5 text-white" id="f-reviews">0</h1><h5 class="text-white mb-0">Guest Reviews</h5></div></div></div></div>
 
-<div class="container-fluid py-6"><div class="container"><div class="text-center mx-auto wow fadeIn" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Our Rooms</p><h1 class="display-4 mb-5">Private Villas With Ocean Views</h1></div>
+<div class="container-fluid py-6"><div class="container"><div class="text-center mx-auto wow fadeIn" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Stay With Us</p><h1 class="display-4 mb-5">Seaside Cottages &amp; Rooms</h1></div>
 <div class="row g-4" id="home-rooms"></div><div class="text-center mt-5"><a href="/rooms" class="btn btn-outline-primary py-3 px-5">View All Rooms</a></div></div></div>
 
-<div class="container-fluid py-6 bg-light"><div class="container"><div class="text-center mx-auto wow fadeIn" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Activities</p><h1 class="display-4 mb-5">Dive Into Island Adventures</h1></div>
+<div class="container-fluid py-6 bg-light"><div class="container"><div class="text-center mx-auto wow fadeIn" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Activities</p><h1 class="display-4 mb-5">Beach Activities &amp; Amenities</h1></div>
 <div class="row g-4" id="home-services"></div><div class="text-center mt-5"><a href="/services" class="btn btn-outline-primary py-3 px-5">All Services</a></div></div></div>
 
 <div class="container-fluid py-6"><div class="container"><div class="text-center mx-auto wow fadeIn" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Special Offers</p><h1 class="display-4 mb-5">Packages &amp; Promotions</h1></div>
 <div class="row g-4" id="home-packages"></div></div></div>
 
-<div class="container-fluid py-6 bg-light"><div class="container"><div class="text-center mx-auto" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Gallery</p><h1 class="display-4 mb-5">Moments at Coraluxenay</h1></div>
+<div class="container-fluid py-6 bg-light"><div class="container"><div class="text-center mx-auto" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Gallery</p><h1 class="display-4 mb-5">Moments at Kabanay</h1></div>
 <div class="row g-3" id="home-gallery"></div><div class="text-center mt-4"><a href="/gallery" class="btn btn-outline-primary py-2 px-4">Full Gallery</a></div></div></div>
 
 <div class="container-fluid py-6"><div class="container"><div class="text-center mx-auto" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Testimonials</p><h1 class="display-4 mb-5">What Our Guests Say</h1></div><div class="row g-4" id="home-testimonials"></div></div></div>
@@ -63,7 +65,7 @@
 <div class="col-12"><button class="btn btn-primary py-3 px-5">Send Message</button></div></form></div></div>
 <div class="col-lg-4 pe-lg-0" style="min-height:300px"><div class="position-relative h-100 bg-primary d-flex align-items-center justify-content-center text-white text-center p-4"><div><h4 class="text-white">Plan Your Stay</h4><p>Check your booking anytime with your reference and email.</p><a href="/check-booking" class="btn btn-light">Check My Booking</a></div></div></div></div></div></div>
 
-<div class="container-fluid py-6"><div class="container"><div class="text-center mx-auto" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Blog &amp; News</p><h1 class="display-4 mb-5">Discover Hidden Island Beauty</h1></div><div class="row g-4" id="home-blog"></div></div></div>
+<div class="container-fluid py-6"><div class="container"><div class="text-center mx-auto" style="max-width:600px"><p class="fs-4 font-dancing-script text-primary mb-0">Blog &amp; News</p><h1 class="display-4 mb-5">Stories from the Shore</h1></div><div class="row g-4" id="home-blog"></div></div></div>
 
 <div id="site-footer"></div>
 <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>

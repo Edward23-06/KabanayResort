@@ -4,12 +4,35 @@ const { httpError, isDate, nightsBetween, todayStr } = require('../utils/helpers
 const ACTIVE = ['Pending', 'Confirmed', 'Checked-in'];
 const MAX_NIGHTS = 60;
 
-// Active reservations block a room; Cancelled/Rejected/Checked-out do not.
-async function roomConflict(conn, roomId, ci, co, excludeBookingId = 0) {
-  const [[r]] = await conn.query(
-    `SELECT COUNT(*) c FROM bookings WHERE room_id=? AND booking_status IN (?) AND check_in_date < ? AND check_out_date > ? AND booking_id <> ?`,
-    [roomId, ACTIVE, co, ci, excludeBookingId]);
-  return r.c > 0;
+// Peak number of units in use on any night of [ci, co), given the overlapping bookings of ONE room.
+// Usage only changes on a booking's check-in date, so checking ci and each later check-in is enough.
+function peakUnits(bookings, ci, co) {
+  const points = new Set([ci]);
+  bookings.forEach((b) => { if (b.check_in_date > ci && b.check_in_date < co) points.add(b.check_in_date); });
+  let peak = 0;
+  for (const d of points) {
+    const used = bookings.reduce((a, b) => a + (b.check_in_date <= d && b.check_out_date > d ? b.quantity : 0), 0);
+    if (used > peak) peak = used;
+  }
+  return peak;
+}
+
+// Active reservations use up units of a room; Cancelled/Rejected/Checked-out do not.
+async function unitsAvailable(conn, room, ci, co, excludeBookingId = 0) {
+  const [rows] = await conn.query(
+    `SELECT check_in_date, check_out_date, quantity FROM bookings WHERE room_id=? AND booking_status IN (?) AND check_in_date < ? AND check_out_date > ? AND booking_id <> ?`,
+    [room.room_id, ACTIVE, co, ci, excludeBookingId]);
+  return Math.max(0, room.quantity - peakUnits(rows, ci, co));
+}
+
+// Same, for many rooms at once (public room list). Adds `available_units` to each room.
+async function withAvailability(conn, rooms, ci, co) {
+  if (!rooms.length) return rooms;
+  const [rows] = await conn.query(
+    `SELECT room_id, check_in_date, check_out_date, quantity FROM bookings WHERE room_id IN (?) AND booking_status IN (?) AND check_in_date < ? AND check_out_date > ?`,
+    [rooms.map((r) => r.room_id), ACTIVE, co, ci]);
+  rooms.forEach((r) => { r.available_units = Math.max(0, r.quantity - peakUnits(rows.filter((b) => b.room_id === r.room_id), ci, co)); });
+  return rooms;
 }
 
 async function buildQuote(conn, input, opts = {}) {
@@ -23,13 +46,19 @@ async function buildQuote(conn, input, opts = {}) {
   if (!Number.isInteger(adults) || adults < 1) throw httpError(400, 'At least one adult is required.');
   if (!Number.isInteger(children) || children < 0) throw httpError(400, 'Invalid number of children.');
 
+  const quantity = parseInt(input.quantity || 1, 10);
+  if (!Number.isInteger(quantity) || quantity < 1) throw httpError(400, 'Quantity must be at least 1.');
+
   const [[room]] = await conn.query(`SELECT * FROM rooms WHERE room_id=? ${opts.lock ? 'FOR UPDATE' : ''}`, [room_id]);
   if (!room) throw httpError(404, 'Room not found.');
   if (room.status !== 'Available') throw httpError(409, 'This room is not available for booking.');
+  if (quantity > room.quantity) throw httpError(400, `We only have ${room.quantity} of this room/cottage in total.`);
   const guests = adults + children;
-  if (guests > room.capacity) throw httpError(400, `This room allows a maximum of ${room.capacity} guests.`);
-  if (await roomConflict(conn, room.room_id, check_in, check_out, opts.excludeBookingId || 0))
-    throw httpError(409, 'Sorry, this room is already booked for the selected dates.');
+  if (guests > room.capacity * quantity)
+    throw httpError(400, `${quantity} unit(s) of this room allow a maximum of ${room.capacity * quantity} guests.`);
+  const available = await unitsAvailable(conn, room, check_in, check_out, opts.excludeBookingId || 0);
+  if (available < 1) throw httpError(409, 'Sorry, this room is fully booked for the selected dates.');
+  if (available < quantity) throw httpError(409, `Only ${available} of ${room.quantity} unit(s) are available for the selected dates. Please reduce the quantity or choose other dates.`);
 
   // Services (optional)
   const services = [];
@@ -51,19 +80,19 @@ async function buildQuote(conn, input, opts = {}) {
     if (!p) throw httpError(400, 'The selected package is not available.');
     pkg = { package_id: p.package_id, name: p.package_name, unit_price: Number(p.price), discount: Math.min(Number(p.discount), Number(p.price)) };
   }
-  const roomTotal = Math.round(room.price_per_night * nights * 100) / 100;
+  const roomTotal = Math.round(room.price_per_night * nights * quantity * 100) / 100;
   const packageTotal = pkg ? pkg.unit_price : 0;
   const servicesTotal = services.reduce((a, s) => a + s.subtotal, 0);
   const discount = pkg ? pkg.discount : 0;
   const total = Math.round((roomTotal + packageTotal + servicesTotal - discount) * 100) / 100;
-  return { room, nights, adults, children, guests, services, package: pkg, room_total: roomTotal, package_total: packageTotal, services_total: servicesTotal, discount, total_amount: total };
+  return { room, quantity, available_units: available, nights, adults, children, guests, services, package: pkg, room_total: roomTotal, package_total: packageTotal, services_total: servicesTotal, discount, total_amount: total };
 }
 
 async function nextReference(conn) {
   const year = new Date().getFullYear();
   await conn.query('INSERT INTO booking_counters (year,last_number) VALUES (?, LAST_INSERT_ID(1)) ON DUPLICATE KEY UPDATE last_number = LAST_INSERT_ID(last_number + 1)', [year]);
   const [[{ n }]] = await conn.query('SELECT LAST_INSERT_ID() n');
-  return `COR-${year}-${String(n).padStart(6, '0')}`;
+  return `KAB-${year}-${String(n).padStart(6, '0')}`;
 }
 
 async function createBooking(input) {
@@ -79,10 +108,10 @@ async function createBooking(input) {
     const customerId = cr.insertId;
     const reference = await nextReference(conn);
     const [br] = await conn.query(
-      `INSERT INTO bookings (booking_reference,customer_id,room_id,check_in_date,check_out_date,number_of_adults,number_of_children,number_of_guests,number_of_nights,
+      `INSERT INTO bookings (booking_reference,customer_id,room_id,quantity,check_in_date,check_out_date,number_of_adults,number_of_children,number_of_guests,number_of_nights,
         room_total,package_total,services_total,discount,total_amount,booking_status,payment_status,special_requests)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?, 'Pending','Unpaid',?)`,
-      [reference, customerId, q.room.room_id, input.check_in, input.check_out, q.adults, q.children, q.guests, q.nights,
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, 'Pending','Unpaid',?)`,
+      [reference, customerId, q.room.room_id, q.quantity, input.check_in, input.check_out, q.adults, q.children, q.guests, q.nights,
        q.room_total, q.package_total, q.services_total, q.discount, q.total_amount, input.special_requests || null]);
     const bookingId = br.insertId;
     for (const s of q.services)
@@ -106,11 +135,13 @@ async function getBookingFull(where, params) {
 }
 
 // Recompute booking totals after services/dates change. Nightly rate is preserved from the original booking.
-async function recomputeTotals(conn, bookingId) {
-  const [[b]] = await conn.query('SELECT room_total, number_of_nights, check_in_date, check_out_date FROM bookings WHERE booking_id=?', [bookingId]);
+// `previousQuantity` is needed when the same request also changed bookings.quantity.
+async function recomputeTotals(conn, bookingId, previousQuantity = 0) {
+  const [[b]] = await conn.query('SELECT room_total, number_of_nights, quantity, check_in_date, check_out_date FROM bookings WHERE booking_id=?', [bookingId]);
   const nights = nightsBetween(b.check_in_date, b.check_out_date);
-  const rate = b.number_of_nights ? b.room_total / b.number_of_nights : 0;
-  const roomTotal = Math.round(rate * nights * 100) / 100;
+  const oldUnits = previousQuantity || b.quantity || 1;
+  const rate = b.number_of_nights ? b.room_total / (b.number_of_nights * oldUnits) : 0; // per unit, per night
+  const roomTotal = Math.round(rate * nights * b.quantity * 100) / 100;
   const [[s]] = await conn.query('SELECT COALESCE(SUM(subtotal),0) t FROM booking_services WHERE booking_id=?', [bookingId]);
   const [[p]] = await conn.query('SELECT COALESCE(SUM(unit_price),0) t, COALESCE(SUM(discount),0) d FROM booking_packages WHERE booking_id=?', [bookingId]);
   const total = Math.round((roomTotal + p.t + s.t - p.d) * 100) / 100;
@@ -133,4 +164,4 @@ async function recomputePaymentStatus(conn, bookingId) {
   return status;
 }
 
-module.exports = { ACTIVE, roomConflict, buildQuote, createBooking, getBookingFull, recomputeTotals, recomputePaymentStatus };
+module.exports = { ACTIVE, unitsAvailable, withAvailability, buildQuote, createBooking, getBookingFull, recomputeTotals, recomputePaymentStatus };

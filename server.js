@@ -40,7 +40,7 @@ app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
 const sessionStore = new MySQLStore({}, pool);
 app.use(session({
-  name: 'Coraluxenay.sid',
+  name: 'kabanay.sid',
   secret: process.env.SESSION_SECRET,
   store: sessionStore,
   resave: false,
@@ -66,6 +66,9 @@ app.use('/uploads/payments', (req, res) => res.status(404).end());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
   setHeaders: (res) => res.set('X-Content-Type-Options', 'nosniff')
 }));
+
+// Lightweight health check for uptime monitors / hosting platforms (no DB access)
+app.get('/healthz', (req, res) => res.json({ ok: true }));
 
 // CSRF: token for any session (guests included) + verification on all /api writes
 app.get('/api/csrf-token', (req, res) => res.json({ csrfToken: issueToken(req) }));
@@ -94,5 +97,9 @@ app.use('/api/activity-logs', requireAuth, require('./routes/activityLogRoutes')
 app.use(notFound);
 app.use(errorHandler);
 
+module.exports = app;
+
 const PORT = Number(process.env.PORT || 3000);
-app.listen(PORT, () => console.log(`Coraluxenay running on http://localhost:${PORT}`));
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`Kabanay Beach Resort running on http://localhost:${PORT}`));
+}
